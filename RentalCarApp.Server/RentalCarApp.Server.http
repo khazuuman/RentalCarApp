@@ -1,0 +1,6 @@
+@RentalCarApp.Server_HostAddress = http://localhost:5117
+
+GET {{RentalCarApp.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

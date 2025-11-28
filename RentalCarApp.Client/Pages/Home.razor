@@ -1,0 +1,236 @@
+﻿@page "/"
+
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="container">
+        <h1 class="hero-title">
+            Looking for a <span class="highlight">vehicle</span>? You're at the right place.
+        </h1>
+        
+        <div class="booking-form-card">
+            <div class="vehicle-type-selector">
+                <button class="vehicle-type-btn active">
+                    <i class="fas fa-car"></i>
+                </button>
+                <button class="vehicle-type-btn">
+                    <i class="fas fa-taxi"></i>
+                </button>
+                <button class="vehicle-type-btn">
+                    <i class="fas fa-car-side"></i>
+                </button>
+                <button class="vehicle-type-btn">
+                    <i class="fas fa-truck"></i>
+                </button>
+            </div>
+            
+            <div class="booking-form">
+                <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Pick-up & Drop-off</label>
+                    <input type="text" placeholder="Pick-up location" />
+                </div>
+                <div class="form-group">
+                    <label><i class="far fa-calendar"></i> Pick-Up & Drop-Time</label>
+                    <input type="date" @bind="PickupDate" />
+                </div>
+                <div class="form-group">
+                    <label><i class="far fa-clock"></i> Time</label>
+                    <input type="time" @bind="PickupTime" />
+                </div>
+                <div class="form-group">
+                    <label><i class="far fa-calendar"></i> Return Date & Time</label>
+                    <input type="date" @bind="ReturnDate" />
+                </div>
+                <div class="form-group">
+                    <label><i class="far fa-clock"></i> Time</label>
+                    <input type="time" @bind="ReturnTime" />
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <i class="fas fa-user-check"></i>
+                <h3>Checked & authorized</h3>
+                <p>We offer you a stress-free experience...</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-map-marked-alt"></i>
+                <h3>Pick-up location & date</h3>
+                <p>Select your preferred location...</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-credit-card"></i>
+                <h3>Make a payment</h3>
+                <p>Secure payment methods...</p>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-car-alt"></i>
+                <h3>All Road & Cars</h3>
+                <p>Wide variety of vehicles...</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="vehicle-categories">
+    <div class="container">
+        @foreach (var category in Categories)
+        {
+            <div class="category-card">
+                <h3>@category.Name</h3>
+            </div>
+        }
+    </div>
+</section>
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Our Features</h2>
+        <p class="section-subtitle">Discover amazing features that make us the best choice</p>
+        
+        <div class="features-grid">
+            <div class="feature-left">
+                <div class="feature-item">
+                    <div class="feature-icon green">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>First class services</h4>
+                        <p>Experience premium service quality...</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon green">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h4>24/7 road assistance</h4>
+                        <p>We're here whenever you need us...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-center">
+                <img src="/images/car-feature.png" alt="Car" />
+            </div>
+            
+            <div class="feature-right">
+                <div class="feature-item">
+                    <div class="feature-content text-right">
+                        <h4>Quality at Minimum Expense</h4>
+                        <p>Best prices guaranteed...</p>
+                    </div>
+                    <div class="feature-icon green">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-content text-right">
+                        <h4>Free Pick-Up & Drop-Off</h4>
+                        <p>Convenient pickup service...</p>
+                    </div>
+                    <div class="feature-icon green">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="stats-section">
+    <div class="stats-overlay"></div>
+    <div class="container">
+        <h2>We offer customers a wide range of<br/>
+            <span class="highlight-green">commercial cars</span> and <span class="highlight-green">luxury cars</span> for<br/>
+            any occasion.
+        </h2>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3 class="stat-number">15425</h3>
+                <p>Completed Orders</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="stat-number">8745</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="stat-number">235</h3>
+                <p>Vehicles Fleet</p>
+            </div>
+            <div class="stat-box">
+                <h3 class="stat-number">15</h3>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="vehicle-fleet">
+    <div class="container">
+        <h2 class="section-title">Our Vehicle Fleet</h2>
+        <p class="section-subtitle">Browse our wide selection of vehicles</p>
+        
+        <div class="vehicle-grid">
+            @foreach (var vehicle in Vehicles)
+            {
+                <div class="vehicle-card">
+                    <img src="@vehicle.ImageUrl" alt="@vehicle.Name" />
+                    <div class="vehicle-info">
+                        <h3>@vehicle.Name</h3>
+                        <div class="vehicle-specs">
+                            <span><i class="fas fa-users"></i> @vehicle.Passengers</span>
+                            <span><i class="fas fa-cog"></i> @vehicle.Transmission</span>
+                            <span><i class="fas fa-gas-pump"></i> @vehicle.FuelType</span>
+                        </div>
+                        <div class="vehicle-footer">
+                            <div class="price">$@vehicle.PricePerDay<span>/day</span></div>
+                            <button class="btn-rent">Rent Now</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@code {
+    private List<Vehicle> Vehicles = new()
+    {
+        new Vehicle { Name = "Jeep Renegade", Passengers = 4, Transmission = "Manual", FuelType = "Diesel", PricePerDay = 265, ImageUrl = "/images/jeep.jpg" },
+        new Vehicle { Name = "BMW M3", Passengers = 4, Transmission = "Manual", FuelType = "Diesel", PricePerDay = 244, ImageUrl = "/images/bmw.jpg" },
+        new Vehicle { Name = "Ferrari Enzo", Passengers = 2, Transmission = "Manual", FuelType = "Gas", PricePerDay = 197, ImageUrl = "/images/ferrari.jpg" }
+    };
+    
+    public class Vehicle
+    {
+        public string Name { get; set; }
+        public int Passengers { get; set; }
+        public string Transmission { get; set; }
+        public string FuelType { get; set; }
+        public decimal PricePerDay { get; set; }
+        public string ImageUrl { get; set; }
+    }
+}
+
+@code {
+    private List<VehicleCategory> Categories = new()
+    {
+        new VehicleCategory { Name = "SUV" },
+        new VehicleCategory { Name = "Hatchback" },
+        new VehicleCategory { Name = "Crossover" },
+        new VehicleCategory { Name = "Convertible" },
+        new VehicleCategory { Name = "Sedan" }
+    };
+    
+    public class VehicleCategory
+    {
+        public string Name { get; set; }
+    }
+}
+
+@code {
+    private DateTime PickupDate { get; set; } = DateTime.Today;
+    private DateTime PickupTime { get; set; }
+    private DateTime ReturnDate { get; set; } = DateTime.Today.AddDays(1);
+    private DateTime ReturnTime { get; set; }
+}
+
+

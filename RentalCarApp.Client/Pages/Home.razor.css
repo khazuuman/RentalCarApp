@@ -1,0 +1,254 @@
+﻿:root {
+    --primary-green: #42d77d;
+    --dark-green: #2ea85a;
+    --text-dark: #1a1a1a;
+    --text-gray: #6c757d;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Navbar */
+.navbar {
+    background: var(--text-dark);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+    .nav-menu a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+.btn-sign-in {
+    background: var(--primary-green);
+    color: var(--white);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero-section {
+    background: url('/images/hero-bg.jpg') center/cover;
+    min-height: 100vh;
+    position: relative;
+    padding: 120px 20px 60px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-title {
+    color: var(--white);
+    font-size: 3.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 40px;
+}
+
+.highlight {
+    color: var(--primary-green);
+}
+
+.booking-form-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+.vehicle-type-selector {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.vehicle-type-btn {
+    background: var(--primary-green);
+    color: var(--white);
+    border: none;
+    padding: 15px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+    .vehicle-type-btn.active {
+        background: var(--dark-green);
+    }
+
+.booking-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-gray);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+/* Stats Section */
+.stats-section {
+    background: url('/images/cars-bg.jpg') center/cover;
+    padding: 80px 20px;
+    position: relative;
+    color: var(--white);
+}
+
+.stats-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    position: relative;
+    z-index: 1;
+    margin-top: 40px;
+}
+
+.stat-box {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.stat-number {
+    font-size: 3rem;
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* Vehicle Grid */
+.vehicle-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.vehicle-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+
+    .vehicle-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .vehicle-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+.vehicle-info {
+    padding: 20px;
+}
+
+.vehicle-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.btn-rent {
+    background: var(--primary-green);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.highlight-green {
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+}

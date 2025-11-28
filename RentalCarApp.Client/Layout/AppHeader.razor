@@ -1,0 +1,42 @@
+﻿<header class="app-header">
+    <div class="header-container">
+        <div class="header-left">
+            <span class="header-contact">
+                <span class="icon-phone"></span> +208 333 9296
+            </span>
+            <span class="header-contact">
+                <span class="icon-email"></span> contact@rentaly.com
+            </span>
+            <span class="header-hours">
+                <span class="icon-clock"></span> Mon - Fri 08.00 - 18.00
+            </span>
+        </div>
+    </div>
+    
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="/images/logo-dark.png" alt="Rentaly" />
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/cars">Cars</a></li>
+                <li><a href="/booking">Booking</a></li>
+                <li><a href="/account">My Account</a></li>
+                <li><a href="/pages">Pages</a></li>
+                <li><a href="/news">News</a></li>
+                <li><a href="/elements">Elements</a></li>
+            </ul>
+            <button class="btn-signin-nav" @onclick="NavigateToLogin">Sign In</button>
+        </div>
+    </nav>
+</header>
+
+@code {
+    [Inject] private NavigationManager Navigation { get; set; }
+    
+    private void NavigateToLogin()
+    {
+        Navigation.NavigateTo("/auth");
+    }
+}

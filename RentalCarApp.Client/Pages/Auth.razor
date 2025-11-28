@@ -1,0 +1,179 @@
+﻿@page "/auth"
+@using RentalCarApp.Client.ViewModels
+@using System.ComponentModel.DataAnnotations
+@inject AuthViewModel ViewModel
+@inject NavigationManager Navigation
+
+<div class="login-container">
+    @if (ViewModel.IsLoginMode) 
+    {
+        <div class="login-box">
+            <h2 class="login-title">Login</h2>
+            
+            <div class="form-group">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Username"
+                       value="@ViewModel.LoginUsername"
+                       disabled="@ViewModel.IsLoading"
+                       @oninput="ViewModel.ValidateLoginUsername" />
+                       @if (ViewModel.Errors.ContainsKey("LoginUsername"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["LoginUsername"]</div>
+                        }
+            </div>
+            
+            <div class="form-group">
+                <input type="password" 
+                       class="form-control" 
+                       placeholder="Password"
+                       value="@ViewModel.LoginPassword"
+                       disabled="@ViewModel.IsLoading"
+                       @oninput="ViewModel.ValidateLoginPassword" />
+                       @if (ViewModel.Errors.ContainsKey("LoginPassword"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["LoginPassword"]</div>
+                        }
+            </div>
+            
+            <button type="button" 
+                    class="btn-signin" 
+                    @onclick="ViewModel.LoginAsync"
+                    disabled="@(ViewModel.IsLoading)">
+                @if (ViewModel.IsLoading)
+                {
+                    <span>Loading...</span>
+                }
+                else
+                {
+                    <span>Sign In</span>
+                }
+            </button>
+            
+            <div class="divider">
+                <span>Or sign up with</span>
+            </div>
+            
+            <div class="social-buttons">
+                <button class="btn-social btn-google" @onclick="LoginWithGoogle" disabled="@ViewModel.IsLoading">
+                    <img src="/images/google_icon.svg" alt="Google" />
+                    <span>Google</span>
+                </button>
+                
+                <button class="btn-social btn-create-new" 
+                        @onclick="ViewModel.SwitchToRegisterMode"
+                        disabled="@ViewModel.IsLoading">
+                    <span>Create New</span>
+                </button>
+            </div>
+        </div>
+    } 
+    else 
+    {
+        <div class="login-box register-box">
+            <h2 class="login-title">Create Account</h2>
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input type="text" 
+                       class="form-control" 
+                       placeholder="Enter your username"
+                       value="@ViewModel.RegisterUsername"
+                       disabled="@ViewModel.IsLoading"
+                       @oninput="ViewModel.ValidateRegisterUsername" />
+                       @if (ViewModel.Errors.ContainsKey("RegisterUsername"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["RegisterUsername"]</div>
+                        }
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" 
+                       class="form-control" 
+                       placeholder="Enter your email"
+                       value="@ViewModel.RegisterEmail"
+                       disabled="@ViewModel.IsLoading"
+                       @oninput="ViewModel.ValidateRegisterEmail" />
+                       @if (ViewModel.Errors.ContainsKey("RegisterEmail"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["RegisterEmail"]</div>
+                        }
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" 
+                       class="form-control" 
+                       placeholder="Enter your password (min 6 characters)"
+                       value="@ViewModel.RegisterPassword"
+                       disabled="@ViewModel.IsLoading"
+                       @oninput="ViewModel.ValidateRegisterPassword" />
+                       @if (ViewModel.Errors.ContainsKey("RegisterPassword"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["RegisterPassword"]</div>
+                        }
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" 
+                       class="form-control" 
+                       placeholder="Confirm your password"
+                       value="@ViewModel.RegisterConfirmPassword"
+                       disabled="@ViewModel.IsLoading"
+                       @oninput="ViewModel.ValidateRegisterConfirmPassword" />
+                       @if (ViewModel.Errors.ContainsKey("RegisterConfirmPassword"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["RegisterConfirmPassword"]</div>
+                        }
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Role</label>
+                <select class="form-control form-select"
+                        @bind="ViewModel.SelectedRole"
+                        disabled="@ViewModel.IsLoading">
+                    <option value="-1">Select your role</option>
+                    <option value="0">Customer</option>
+                    <option value="1">Car Owner</option>
+                </select>
+                @if (ViewModel.Errors.ContainsKey("SelectedRole"))
+                        {
+                            <div class="text-danger">@ViewModel.Errors["SelectedRole"]</div>
+                        }
+            </div>
+            
+            <button type="button" 
+                    class="btn-signin" 
+                    @onclick="ViewModel.RegisterAsync"
+                    disabled="@(ViewModel.IsLoading)">
+                @if (ViewModel.IsLoading)
+                {
+                    <span>Creating...</span>
+                }
+                else
+                {
+                    <span>Create Account</span>
+                }
+            </button>
+            
+            <div class="divider">
+                <span>Already have an account?</span>
+            </div>
+            
+            <button class="btn-back-login" 
+                    @onclick="ViewModel.SwitchToLoginMode"
+                    disabled="@ViewModel.IsLoading">
+                Back to Login
+            </button>
+        </div>
+    }
+</div>
+
+@code {
+    private void LoginWithGoogle()
+    {
+        // Implement Google OAuth
+        Console.WriteLine("Google login");
+    }
+}

@@ -1,0 +1,67 @@
+﻿@using RentalCarApp.Client.Services
+@inject ToastService ToastService
+
+@if (IsVisible)
+{
+    <div class="toast-container @GetToastClass()" @onclick="HideToast">
+        <div class="toast-content">
+            <span class="toast-icon">@GetIcon()</span>
+            <span class="toast-message">@Message</span>
+        </div>
+    </div>
+}
+
+@code {
+    private bool IsVisible = false;
+    private string Message = string.Empty;
+    private ToastType CurrentType = ToastType.Success;
+    private Timer? _timer;
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnShow += ShowToast;
+        ToastService.OnHide += HideToast;
+    }
+
+    private void ShowToast(string message, ToastType type)
+    {
+        Message = message;
+        CurrentType = type;
+        IsVisible = true;
+        StateHasChanged();
+
+        // Auto hide after 3 seconds
+        _timer?.Dispose();
+        _timer = new Timer(_ =>
+        {
+            InvokeAsync(() =>
+            {
+                HideToast();
+            });
+        }, null, 3000, Timeout.Infinite);
+    }
+
+    private void HideToast()
+    {
+        IsVisible = false;
+        StateHasChanged();
+        _timer?.Dispose();
+    }
+
+    private string GetToastClass()
+    {
+        return CurrentType == ToastType.Success ? "toast-success" : "toast-error";
+    }
+
+    private string GetIcon()
+    {
+        return CurrentType == ToastType.Success ? "✓" : "✕";
+    }
+
+    public void Dispose()
+    {
+        ToastService.OnShow -= ShowToast;
+        ToastService.OnHide -= HideToast;
+        _timer?.Dispose();
+    }
+}
